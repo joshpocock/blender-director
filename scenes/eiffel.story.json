@@ -1,0 +1,16 @@
+{
+ "title": "The man who sold the Eiffel Tower",
+ "lines": [
+  {"beat": "claim", "text": "In 1925, a man sold the Eiffel Tower for scrap metal."},
+  {"beat": "doubt", "text": "He did not own it."},
+  {"beat": "boast", "text": "He told the buyer the government wanted it gone, and to keep it secret."},
+  {"beat": "twist", "text": "The buyer was too embarrassed to go to the police."},
+  {"beat": "twist", "text": "Soon after, he came back."},
+  {"beat": "twist", "text": "And tried it again."}
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Victor_Lustig",
+  "https://www.mentalfloss.com/crime/smooth-operator-how-victor-lustig-sold-eiffel-tower"
+ ],
+ "notes": "The man is Victor Lustig; the buyer was scrap dealer Andre Poisson. Changes from the user's wording: 'the city' became 'the government' (both sources say he posed as a government official selling for the government). 'A few months later' became 'soon after' because the sources disagree on the gap (Wikipedia: later that year; Mental Floss: six months later). 'And did it again' became 'And tried it again' because the sources disagree on whether the second sale went through (Wikipedia: the attempt failed when the police were told; Mental Floss: he sold it again and that buyer went to the police). Both agree the second time ended with the police and Lustig fleeing to the United States."
+}
