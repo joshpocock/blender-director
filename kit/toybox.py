@@ -1,6 +1,6 @@
 """Toybox: the building blocks for a toy-world 3D Short in Blender.
 
-Runs INSIDE Blender (4.2 or newer, tested on 5.2). Load it once per Blender session:
+Runs INSIDE Blender (4.2 or newer, tested on 5.2). Load it at the top of every connector call (each call starts with a fresh namespace):
 
     exec(compile(open(r"<path>/kit/toybox.py", encoding="utf-8").read(), "toybox.py", "exec"), globals())
 

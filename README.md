@@ -3,7 +3,8 @@
 Make a 20 second 3D animated story Short for YouTube Shorts, Reels or TikTok without knowing Blender.
 One Claude skill that turns one true story into a finished Short, built in Blender by Claude. It writes the story with a twist ending, checks the facts in two sources, plans one shot per
 line, builds and animates a toy world out of simple shapes through the Blender connector, looks at its own
-renders and fixes what's wrong, then hands you a vertical mp4 with the voice, one-word captions and sound.
+renders and fixes what's wrong, then hands you a vertical mp4 with the voice and one-word captions. Sound effects are your own files, added
+through `--sfx`.
 Free, MIT, no signup. Blender is free. No 3D experience needed. It runs in Claude Code (a paid Claude plan; Pro is
 the cheapest that includes it), in the terminal or the Claude desktop app's Code tab, not in claude.ai in a browser. The optional narrator voice
 uses your own ElevenLabs account (241 and 299 characters in the two test runs) and the skill asks before spending.
@@ -75,7 +76,8 @@ people miss: Preferences > System > Network > Allow Online Access. The Claude Co
    camera moves. It rebuilds the whole scene after every change.
 5. **Look, then fix.** It renders 8 to 13 stills, looks at every one, lists what's wrong and fixes it before
    the full render. `references/render-look-fix.md` lists the 13 kinds of fault found building the test shot and the example Short.
-6. **Render and assemble.** Every frame, then `assemble.py` adds captions and sound.
+6. **Render and assemble.** Every frame, then `assemble.py` adds the captions and the voice. Sound effects are your
+   own files, added through `--sfx`.
 
 ## The tools
 
