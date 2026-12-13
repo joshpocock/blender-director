@@ -39,6 +39,10 @@ Then type `/blender-director` and give it a topic. Tested on Windows 11; the Mac
 It runs in Claude Code, either in the terminal or in the Code tab of the Claude desktop app. The install and the
 scripts need Claude Code; it does not run in claude.ai in a browser.
 
+Tested from the public repo on 2026-12-12: the clone into a fresh, empty home folder plus the doctor, every script's
+`--help` and the unit tests took 3.9 seconds on Windows 11 ([log](tests/outputs/install/RUN.md)). Installing
+Blender, the add-on and the connector comes on top and was not timed.
+
 ### By hand
 
     git clone https://github.com/joshpocock/blender-director.git ~/.claude/skills/blender-director
