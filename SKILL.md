@@ -43,9 +43,11 @@ needs ffmpeg and Pillow. `kit/toybox.py` runs inside Blender. Run `python script
    and list what is wrong before touching anything (the usual faults are in
    `references/render-look-fix.md`). Fix in the script, rebuild, look again. Two or three passes.
 8. **Render.** `render_all(folder)` renders every frame without freezing Blender and writes `DONE.txt`
-   when finished. Tell the user the frame count and an estimate first: the check stills are half size, so a full frame takes
+   when finished. Before you call it, tell the user the frame count and an estimate: the check stills are half size, so a full frame takes
    about twice as long, and more objects means slower frames. Measured on an RTX 5070: 153 objects, 1 s a frame,
    7 minutes for 18 s; 869 objects, 2.4 s a frame, 23 minutes for 24 s. Safest: time one full-size frame first.
+   Then stop and wait for the user's yes. Only call `render_all` after they say yes; if they say no or want changes,
+   go back to step 7.
 9. **Assemble.** `python scripts/assemble.py --frames <folder> --words work/words.json --voice work/vo.mp3
    --out short.mp4` burns one-word captions and mixes the voice (and any sound files in `--sfx`). Leave out
    `--voice` for a silent draft.
@@ -57,6 +59,7 @@ needs ffmpeg and Pillow. `kit/toybox.py` runs inside Blender. Run `python script
 - Facts in two sources or they do not go in the voice. Real people only from the public record.
 - Always look at rendered frames before saying something looks right. A script that runs is not a picture that works.
 - Never start a full render without telling the user how long it will take.
+- Never start a full render without the user's yes. Tell them the frame count and the estimate, then wait.
 - Nothing is posted, uploaded or shared. Keys stay in the user's environment, never in files.
 - Never spend anything (ElevenLabs characters, a paid render service) without the user's yes for that exact run.
 - Work in a new Blender file: the kit's `new_scene()` clears the open scene and its unused data.

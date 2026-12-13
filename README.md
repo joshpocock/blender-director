@@ -4,8 +4,10 @@ Make a 20 second 3D animated story Short for YouTube Shorts, Reels or TikTok wit
 One Claude skill that turns one true story into a finished Short, built in Blender by Claude. It writes the story with a twist ending, checks the facts in two sources, plans one shot per
 line, builds and animates a toy world out of simple shapes through the Blender connector, looks at its own
 renders and fixes what's wrong, then hands you a vertical mp4 with the voice, one-word captions and sound.
-Free, MIT, no signup. Blender is free. No 3D experience needed. The optional narrator voice uses your own
-ElevenLabs account (about 280 characters a Short; the free tier covers it) and the skill asks before spending.
+Free, MIT, no signup. Blender is free. No 3D experience needed. It runs in Claude Code (a paid Claude plan; Pro is
+the cheapest that includes it) or the Claude desktop app, not in claude.ai in a browser. The optional narrator voice
+uses your own ElevenLabs account (241 and 299 characters in the two test runs) and the skill asks before spending.
+ElevenLabs' free plan does not include a commercial license; see the costs below.
 
 **Claude never posts or uploads anything. You get an mp4 and the frames.**
 
@@ -27,30 +29,33 @@ The full step-by-step guide (setup, prompts, what to expect, fixes): https://str
 
 ## Install
 
-Two lines. Paste this into Claude and it does the rest.
+Paste this into Claude Code and it does the rest.
 
     https://github.com/joshpocock/blender-director
-
-    Install this skill, then run its doctor and selftest and show me the selftest frame.
+    Install this skill, then run its doctor and selftest and show me the selftest frame. Then help me connect Claude to Blender.
 
 Then type `/blender-director` and give it a topic. Tested on Windows 11; the Mac and Linux paths are untested.
+
+It runs in Claude Code, or in the Claude desktop app with the Blender connector. It does not run in claude.ai in a
+browser, because the connector has to reach the Blender running on your computer.
 
 ### By hand
 
     git clone https://github.com/joshpocock/blender-director.git ~/.claude/skills/blender-director
 
-Then connect Claude to Blender: see `references/connector-setup.md` (Blender 5.1 or newer, the free MCP
-add-on, and one tick box most people miss: Preferences > System > Network > Allow Online Access).
+Then connect Claude to Blender: see `references/connector-setup.md`. You need Blender 5.1 or newer, the free
+**MCP** add-on and MCP server from Blender Lab (https://www.blender.org/lab/mcp-server/), and one tick box most
+people miss: Preferences > System > Network > Allow Online Access.
 
 ## What you need
 
 | Thing | Why | Cost |
 |---|---|---|
 | Blender 5.1+ | builds and renders the scene | free |
-| The Blender MCP add-on | lets Claude drive Blender | free |
-| Claude | writes, builds, looks, fixes | your plan |
+| The MCP add-on and MCP server from Blender Lab ([blender.org/lab/mcp-server](https://www.blender.org/lab/mcp-server/)) | lets Claude drive Blender | free |
+| Claude Code (or the Claude desktop app) | writes, builds, looks, fixes | Claude Code needs a paid plan. Pro is the cheapest that includes it: $20 a month billed monthly, or $17 a month billed yearly ([claude.com/pricing](https://claude.com/pricing), checked 2026-12-12) |
 | ffmpeg and Pillow | the final mp4 with captions | free |
-| An ElevenLabs key | the narrator voice | optional: about 280 characters a Short (free tier 10,000 a month); the skill asks before spending. Or record your own, or make a silent draft |
+| An ElevenLabs key | the narrator voice | optional. The test runs used 241 and 299 characters. Free plan: 10,000 credits a month, no commercial license. Starter, the cheapest plan with a commercial license: $6 a month ($1 the first month), 30,000 credits ([elevenlabs.io/pricing](https://elevenlabs.io/pricing), checked 2026-12-12). The skill asks before spending. Or record your own, or make a silent draft |
 
 `python scripts/doctor.py` checks all of it.
 
