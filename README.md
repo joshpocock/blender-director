@@ -5,7 +5,7 @@ One Claude skill that turns one true story into a finished Short, built in Blend
 line, builds and animates a toy world out of simple shapes through the Blender connector, looks at its own
 renders and fixes what's wrong, then hands you a vertical mp4 with the voice, one-word captions and sound.
 Free, MIT, no signup. Blender is free. No 3D experience needed. It runs in Claude Code (a paid Claude plan; Pro is
-the cheapest that includes it) or the Claude desktop app, not in claude.ai in a browser. The optional narrator voice
+the cheapest that includes it), in the terminal or the Claude desktop app's Code tab, not in claude.ai in a browser. The optional narrator voice
 uses your own ElevenLabs account (241 and 299 characters in the two test runs) and the skill asks before spending.
 ElevenLabs' free plan does not include a commercial license; see the costs below.
 
@@ -18,7 +18,7 @@ every one a cube, cone, cylinder, ball or flat card. 37.5 minutes from picking t
 file on one Windows PC, 27 of them rendering. Claude made it on 2026-11-14, before this skill existed; the skill
 is that run's method written down, and the exact scene script is in `scenes/eddystone.py`.
 
-**Made by the skill itself** (fresh runs from a clean copy of the skill, 2026-11-16): "The man who sold the Eiffel Tower"
+**Made by the skill itself** (run logs: [Eiffel Tower](tests/outputs/eiffel/RUN.md), [Emu War](tests/outputs/emu-war/RUN.md); fresh runs from a clean copy of the skill, 2026-11-16): "The man who sold the Eiffel Tower"
 (given a story, 20.6 minutes from the request to the finished mp4) and "The war Australia lost to birds" (given only the
 topic, 36.5 minutes). About 20 to 40 minutes for your first Short once Blender is connected; the selftest renders its
 first frame in seconds. The Emu War scene script is in `tests/outputs/emu-war/scene.py`.
@@ -36,8 +36,8 @@ Paste this into Claude Code and it does the rest.
 
 Then type `/blender-director` and give it a topic. Tested on Windows 11; the Mac and Linux paths are untested.
 
-It runs in Claude Code, or in the Claude desktop app with the Blender connector. It does not run in claude.ai in a
-browser, because the connector has to reach the Blender running on your computer.
+It runs in Claude Code, either in the terminal or in the Code tab of the Claude desktop app. The install and the
+scripts need Claude Code; it does not run in claude.ai in a browser.
 
 ### By hand
 
@@ -45,7 +45,8 @@ browser, because the connector has to reach the Blender running on your computer
 
 Then connect Claude to Blender: see `references/connector-setup.md`. You need Blender 5.1 or newer, the free
 **MCP** add-on and MCP server from Blender Lab (https://www.blender.org/lab/mcp-server/), and one tick box most
-people miss: Preferences > System > Network > Allow Online Access.
+people miss: Preferences > System > Network > Allow Online Access. The Claude Code side needs git and uv;
+`references/connector-setup.md` has the official install commands and the config for Windows, Mac and Linux.
 
 ## What you need
 
@@ -53,7 +54,7 @@ people miss: Preferences > System > Network > Allow Online Access.
 |---|---|---|
 | Blender 5.1+ | builds and renders the scene | free |
 | The MCP add-on and MCP server from Blender Lab ([blender.org/lab/mcp-server](https://www.blender.org/lab/mcp-server/)) | lets Claude drive Blender | free |
-| Claude Code (or the Claude desktop app) | writes, builds, looks, fixes | Claude Code needs a paid plan. Pro is the cheapest that includes it: $20 a month billed monthly, or $17 a month billed yearly ([claude.com/pricing](https://claude.com/pricing), checked 2026-12-12) |
+| Claude Code (terminal or the desktop app's Code tab) | writes, builds, looks, fixes | Claude Code needs a paid plan. Pro is the cheapest that includes it: $20 a month billed monthly, or $17 a month billed yearly ([claude.com/pricing](https://claude.com/pricing), checked 2026-12-12) |
 | ffmpeg and Pillow | the final mp4 with captions | free |
 | An ElevenLabs key | the narrator voice | optional. The test runs used 241 and 299 characters. Free plan: 10,000 credits a month, no commercial license. Starter, the cheapest plan with a commercial license: $6 a month ($1 the first month), 30,000 credits ([elevenlabs.io/pricing](https://elevenlabs.io/pricing), checked 2026-12-12). The skill asks before spending. Or record your own, or make a silent draft |
 
